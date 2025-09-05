@@ -64,7 +64,7 @@ async def youtube_dl_call_back(_bot, update):
                 elif entity.type == "url":
                     o = entity.offset
                     length = entity.length
-                    youtube_dl_url = youtube_dl_url[o: o + length]
+                    youtube_dl_url = youtube_dl_url[o : o + length]
 
         # Cleaning up inputs
         youtube_dl_url, custom_file_name, youtube_dl_username, youtube_dl_password = (
@@ -86,7 +86,7 @@ async def youtube_dl_call_back(_bot, update):
             elif entity.type == "url":
                 o = entity.offset
                 length = entity.length
-                youtube_dl_url = youtube_dl_url[o: o + length]
+                youtube_dl_url = youtube_dl_url[o : o + length]
 
     await update.message.edit_caption(
         caption=Translation.DOWNLOAD_START.format(custom_file_name)

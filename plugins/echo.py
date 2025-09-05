@@ -57,7 +57,7 @@ async def echo(event):
                 elif entity.type == "url":
                     o = entity.offset
                     length = entity.length
-                    url = url[o: o + length]
+                    url = url[o : o + length]
         if url is not None:
             url = url.strip()
         if file_name is not None:
@@ -76,7 +76,7 @@ async def echo(event):
             elif entity.type == "url":
                 o = entity.offset
                 length = entity.length
-                url = url[o: o + length]
+                url = url[o : o + length]
     if Config.HTTP_PROXY != "":
         command_to_exec = [
             "yt-dlp",
@@ -103,7 +103,6 @@ async def echo(event):
         reply_to_message_id=update.id,
     )
     if update.from_user.id not in Config.AUTH_USERS:
-
         if str(update.from_user.id) in Config.ADL_BOT_RQ:
             current_time = time.time()
             previous_time = Config.ADL_BOT_RQ[str(update.from_user.id)]

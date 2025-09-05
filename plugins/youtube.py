@@ -6,6 +6,7 @@ from telethon import events
 from bot import bot
 from config import Config
 from plugins.functions.help_ytdl import get_file_extension_from_url, get_resolution
+
 YTDL_REGEX = r"^((?:https?:)?\/\/)"
 
 
@@ -59,7 +60,7 @@ async def send_audio(message, info_dict, audio_file):
         duration=duration,
         performer=performer,
         title=title,
-        parse_mode='html',
+        parse_mode="html",
         thumb=thumb,
     )
 
@@ -84,7 +85,7 @@ async def send_video(message, info_dict, video_file):
         duration=duration,
         width=width,
         height=height,
-        parse_mode='html',
+        parse_mode="html",
         thumb=thumb,
     )
 

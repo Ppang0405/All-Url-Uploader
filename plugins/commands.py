@@ -3,7 +3,7 @@ from bot import bot
 from plugins.script import Translation
 
 
-@bot.on(events.NewMessage(pattern='/start', incoming=True, func=lambda e: e.is_private))
+@bot.on(events.NewMessage(pattern="/start", incoming=True, func=lambda e: e.is_private))
 async def start_bot(event):
     await event.respond(
         Translation.START_TEXT.format(event.sender.first_name),
@@ -12,7 +12,7 @@ async def start_bot(event):
     )
 
 
-@bot.on(events.NewMessage(pattern='/help', incoming=True, func=lambda e: e.is_private))
+@bot.on(events.NewMessage(pattern="/help", incoming=True, func=lambda e: e.is_private))
 async def help_bot(event):
     await event.respond(
         Translation.HELP_TEXT,
@@ -21,7 +21,7 @@ async def help_bot(event):
     )
 
 
-@bot.on(events.NewMessage(pattern='/about', incoming=True, func=lambda e: e.is_private))
+@bot.on(events.NewMessage(pattern="/about", incoming=True, func=lambda e: e.is_private))
 async def aboutme(event):
     await event.respond(
         Translation.ABOUT_TEXT,

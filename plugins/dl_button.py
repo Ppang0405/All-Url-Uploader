@@ -40,7 +40,7 @@ async def ddl_call_back(bot, update):
                 elif entity.type == "url":
                     o = entity.offset
                     length = entity.length
-                    youtube_dl_url = youtube_dl_url[o: o + length]
+                    youtube_dl_url = youtube_dl_url[o : o + length]
         if youtube_dl_url is not None:
             youtube_dl_url = youtube_dl_url.strip()
         if custom_file_name is not None:
@@ -52,7 +52,7 @@ async def ddl_call_back(bot, update):
             elif entity.type == "url":
                 o = entity.offset
                 length = entity.length
-                youtube_dl_url = youtube_dl_url[o: o + length]
+                youtube_dl_url = youtube_dl_url[o : o + length]
 
     description = custom_file_name
 
@@ -264,7 +264,9 @@ ETA: {}""".format(
                         if current_message != display_message:
                             # For Telethon, we need to get the message object first
                             # This is a simplified version - may need adjustment
-                            await bot.edit_message(chat_id, message_id, text=current_message)
+                            await bot.edit_message(
+                                chat_id, message_id, text=current_message
+                            )
                             display_message = current_message
 
                     except Exception as e:

@@ -65,19 +65,17 @@ I am Powerful Url Uploader Bot
 
     START_BUTTONS = [
         [Button.inline("❓ Help", b"help"), Button.inline("🦊 About", b"about")],
-        [Button.inline("📛 Close", b"close")]
+        [Button.inline("📛 Close", b"close")],
     ]
     HELP_BUTTONS = [
         [Button.inline("🏠 Home", b"home"), Button.inline("🦊 About", b"about")],
-        [Button.inline("📛 Close", b"close")]
+        [Button.inline("📛 Close", b"close")],
     ]
     ABOUT_BUTTONS = [
         [Button.inline("🏠 Home", b"home"), Button.inline("❓ Help", b"help")],
-        [Button.inline("📛 Close", b"close")]
+        [Button.inline("📛 Close", b"close")],
     ]
-    BUTTONS = [
-        [Button.inline("📛 Close", b"close")]
-    ]
+    BUTTONS = [[Button.inline("📛 Close", b"close")]]
     FORMAT_SELECTION = "Now Select the desired formats"
     SET_CUSTOM_USERNAME_PASSWORD = """"""
     DOWNLOAD_START = "Trying to Download ⌛\n\n <i>{} </i>"

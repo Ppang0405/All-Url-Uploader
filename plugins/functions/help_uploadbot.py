@@ -23,7 +23,9 @@ def DetectFileSize(url):
     return int(r.headers.get("content-length", 0))
 
 
-def DownLoadFile(url, file_name, chunk_size, client, ud_type, message_id, chat_id):
+async def DownLoadFile(
+    url, file_name, chunk_size, client, ud_type, message_id, chat_id, event=None
+):
     """
     Download a file from a given URL and display the download progress.
 
@@ -35,6 +37,7 @@ def DownLoadFile(url, file_name, chunk_size, client, ud_type, message_id, chat_i
     - ud_type (str): Type of the download (e.g., "File", "Video").
     - message_id: ID of the message to update the download progress.
     - chat_id: ID of the chat to update the download progress.
+    - event: Telethon event object (optional, for Telethon compatibility).
 
     Returns:
     str: Path to the downloaded file.
@@ -57,9 +60,17 @@ def DownLoadFile(url, file_name, chunk_size, client, ud_type, message_id, chat_i
             if client is not None and ((total_size // downloaded_size) % 5) == 0:
                 time.sleep(0.3)
                 try:
-                    # For Telethon, we need to use the event/message object
-                    # This function may need to be updated when called
-                    pass
+                    if event is not None:
+                        # Telethon: Use event.edit() method
+                        progress_text = f"{ud_type}: {downloaded_size // (1024 * 1024)}MB of {total_size // (1024 * 1024)}MB"
+                        await event.edit(text=progress_text)
+                    elif hasattr(client, "edit_message_text"):
+                        # Pyrogram compatibility
+                        client.edit_message_text(
+                            chat_id,
+                            message_id,
+                            text=f"{ud_type}: {downloaded_size // (1024 * 1024)}MB of {total_size // (1024 * 1024)}MB",
+                        )
                 except Exception as e:
                     logger.info(f"Error: {e}")
                     return
