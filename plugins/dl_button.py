@@ -7,7 +7,7 @@ import os
 import time
 import aiohttp
 from plugins.functions.display_progress import (
-    progress_for_pyrogram,
+    progress_for_telethon,
     humanbytes,
     TimeFormatter,
 )
@@ -19,7 +19,7 @@ logging.basicConfig(
     level=logging.DEBUG, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
-logging.getLogger("pyrogram").setLevel(logging.WARNING)
+logging.getLogger("telethon").setLevel(logging.WARNING)
 
 
 async def ddl_call_back(bot, update):
@@ -138,70 +138,54 @@ async def ddl_call_back(bot, update):
 
             if tg_send_type == "video":
                 width, height, duration = await Mdata01(download_directory)
-                await bot.send_video(
-                    chat_id=update.message.chat.id,
-                    video=download_directory,
-                    thumb=thumb,
+                await bot.send_file(
+                    update.message.chat.id,
+                    file=download_directory,
                     caption=description,
                     duration=duration,
                     width=width,
                     height=height,
                     supports_streaming=True,
-                    reply_to_message_id=update.message.reply_to_message.id,
-                    progress=progress_for_pyrogram,
-                    progress_args=(
-                        Translation.UPLOAD_START,
-                        update.message,
-                        start_time,
+                    reply_to=update.message.reply_to_message.id,
+                    progress_callback=lambda current, total: progress_for_telethon(
+                        current, total, Translation.UPLOAD_START, update, start_time
                     ),
                 )
 
             elif tg_send_type == "audio":
                 duration = await Mdata03(download_directory)
-                await bot.send_audio(
-                    chat_id=update.message.chat.id,
-                    audio=download_directory,
-                    thumb=thumb,
+                await bot.send_file(
+                    update.message.chat.id,
+                    file=download_directory,
                     caption=description,
                     duration=duration,
-                    reply_to_message_id=update.message.reply_to_message.id,
-                    progress=progress_for_pyrogram,
-                    progress_args=(
-                        Translation.UPLOAD_START,
-                        update.message,
-                        start_time,
+                    reply_to=update.message.reply_to_message.id,
+                    progress_callback=lambda current, total: progress_for_telethon(
+                        current, total, Translation.UPLOAD_START, update, start_time
                     ),
                 )
 
             elif tg_send_type == "vm":
                 width, duration = await Mdata02(download_directory)
-                await bot.send_video_note(
-                    chat_id=update.message.chat.id,
-                    video_note=download_directory,
-                    thumb=thumb,
+                await bot.send_file(
+                    update.message.chat.id,
+                    file=download_directory,
                     duration=duration,
                     length=width,
-                    reply_to_message_id=update.message.reply_to_message.id,
-                    progress=progress_for_pyrogram,
-                    progress_args=(
-                        Translation.UPLOAD_START,
-                        update.message,
-                        start_time,
+                    reply_to=update.message.reply_to_message.id,
+                    progress_callback=lambda current, total: progress_for_telethon(
+                        current, total, Translation.UPLOAD_START, update, start_time
                     ),
                 )
 
             else:
-                await bot.send_document(
-                    chat_id=update.message.chat.id,
-                    document=download_directory,
-                    thumb=thumb,
+                await bot.send_file(
+                    update.message.chat.id,
+                    file=download_directory,
                     caption=description,
-                    reply_to_message_id=update.message.reply_to_message.id,
-                    progress=progress_for_pyrogram,
-                    progress_args=(
-                        Translation.UPLOAD_START,
-                        update.message,
-                        start_time,
+                    reply_to=update.message.reply_to_message.id,
+                    progress_callback=lambda current, total: progress_for_telethon(
+                        current, total, Translation.UPLOAD_START, update, start_time
                     ),
                 )
 
@@ -215,23 +199,19 @@ async def ddl_call_back(bot, update):
             time_taken_for_download = (end_one - start).seconds
             time_taken_for_upload = (end_two - end_one).seconds
 
-            await bot.edit_message_text(
+            await update.edit(
                 text=Translation.AFTER_SUCCESSFUL_UPLOAD_MSG_WITH_TS.format(
                     time_taken_for_download, time_taken_for_upload
                 ),
-                chat_id=update.message.chat.id,
-                message_id=update.message.id,
-                disable_web_page_preview=True,
+                link_preview=False,
             )
 
             logger.info("Downloaded in: %s", str(time_taken_for_download))
             logger.info("Uploaded in: %s", str(time_taken_for_upload))
     else:
-        await bot.edit_message_text(
+        await update.edit(
             text=Translation.NO_VOID_FORMAT_FOUND.format("Incorrect Link"),
-            chat_id=update.message.chat.id,
-            message_id=update.message.id,
-            disable_web_page_preview=True,
+            link_preview=False,
         )
 
 
@@ -282,10 +262,9 @@ ETA: {}""".format(
                         )
 
                         if current_message != display_message:
-                            await bot.edit_message_text(
-                                chat_id, message_id, text=current_message
-                            )
-
+                            # For Telethon, we need to get the message object first
+                            # This is a simplified version - may need adjustment
+                            await bot.edit_message(chat_id, message_id, text=current_message)
                             display_message = current_message
 
                     except Exception as e:

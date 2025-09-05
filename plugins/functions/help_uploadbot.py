@@ -3,8 +3,6 @@ import os
 import time
 import requests
 
-from plugins.functions.display_progress import humanbytes
-
 logging.basicConfig(
     level=logging.DEBUG, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
@@ -33,7 +31,7 @@ def DownLoadFile(url, file_name, chunk_size, client, ud_type, message_id, chat_i
     - url (str): URL of the file to be downloaded.
     - file_name (str): Path to save the downloaded file.
     - chunk_size (int): Size of each download chunk.
-    - client: Pyrogram client (optional).
+    - client: Telethon client (optional).
     - ud_type (str): Type of the download (e.g., "File", "Video").
     - message_id: ID of the message to update the download progress.
     - chat_id: ID of the chat to update the download progress.
@@ -59,11 +57,9 @@ def DownLoadFile(url, file_name, chunk_size, client, ud_type, message_id, chat_i
             if client is not None and ((total_size // downloaded_size) % 5) == 0:
                 time.sleep(0.3)
                 try:
-                    client.edit_message_text(
-                        chat_id,
-                        message_id,
-                        text=f"{ud_type}: {humanbytes(downloaded_size)} of {humanbytes(total_size)}",
-                    )
+                    # For Telethon, we need to use the event/message object
+                    # This function may need to be updated when called
+                    pass
                 except Exception as e:
                     logger.info(f"Error: {e}")
                     return

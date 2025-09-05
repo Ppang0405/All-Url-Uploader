@@ -6,7 +6,7 @@ import shutil
 import asyncio
 from datetime import datetime
 from config import Config
-from plugins.functions.display_progress import humanbytes, progress_for_pyrogram
+from plugins.functions.display_progress import progress_for_telethon, humanbytes
 from plugins.functions.ran_text import random_char
 from plugins.script import Translation
 from plugins.utitles import Mdata01, Mdata02, Mdata03
@@ -16,7 +16,7 @@ logging.basicConfig(
     level=logging.DEBUG, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
-logging.getLogger("pyrogram").setLevel(logging.WARNING)
+logging.getLogger("telethon").setLevel(logging.WARNING)
 
 
 async def youtube_dl_call_back(_bot, update):
@@ -208,59 +208,47 @@ async def youtube_dl_call_back(_bot, update):
 
             if tg_send_type == "video":
                 width, height, duration = await Mdata01(download_directory)
-                await update.message.reply_video(
-                    video=download_directory,
-                    caption=description,
+                await update.message.reply(
+                    file=download_directory,
+                    message=description,
                     duration=duration,
                     width=width,
                     height=height,
                     supports_streaming=True,
                     thumb=thumb,
-                    progress=progress_for_pyrogram,
-                    progress_args=(
-                        Translation.UPLOAD_START,
-                        update.message,
-                        start_time,
+                    progress_callback=lambda current, total: progress_for_telethon(
+                        current, total, Translation.UPLOAD_START, update, start_time
                     ),
                 )
             elif tg_send_type == "audio":
                 duration = await Mdata03(download_directory)
-                await update.message.reply_audio(
-                    audio=download_directory,
-                    caption=description,
+                await update.message.reply(
+                    file=download_directory,
+                    message=description,
                     duration=duration,
                     thumb=thumb,
-                    progress=progress_for_pyrogram,
-                    progress_args=(
-                        Translation.UPLOAD_START,
-                        update.message,
-                        start_time,
+                    progress_callback=lambda current, total: progress_for_telethon(
+                        current, total, Translation.UPLOAD_START, update, start_time
                     ),
                 )
             elif tg_send_type == "vm":
                 width, duration = await Mdata02(download_directory)
-                await update.message.reply_video_note(
-                    video_note=download_directory,
+                await update.message.reply(
+                    file=download_directory,
                     duration=duration,
                     length=width,
                     thumb=thumb,
-                    progress=progress_for_pyrogram,
-                    progress_args=(
-                        Translation.UPLOAD_START,
-                        update.message,
-                        start_time,
+                    progress_callback=lambda current, total: progress_for_telethon(
+                        current, total, Translation.UPLOAD_START, update, start_time
                     ),
                 )
             else:
-                await update.message.reply_document(
-                    document=download_directory,
-                    caption=description,
+                await update.message.reply(
+                    file=download_directory,
+                    message=description,
                     thumb=thumb,
-                    progress=progress_for_pyrogram,
-                    progress_args=(
-                        Translation.UPLOAD_START,
-                        update.message,
-                        start_time,
+                    progress_callback=lambda current, total: progress_for_telethon(
+                        current, total, Translation.UPLOAD_START, update, start_time
                     ),
                 )
 
