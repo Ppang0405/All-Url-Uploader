@@ -1,7 +1,6 @@
 import os
 import logging
-from pyrogram.raw.all import layer
-from pyrogram import Client, idle, __version__
+from telethon import TelegramClient, __version__
 
 from config import Config
 
@@ -10,7 +9,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-logging.getLogger("pyrogram").setLevel(logging.WARNING)
+logging.getLogger("telethon").setLevel(logging.WARNING)
 
 if not os.path.isdir(Config.DOWNLOAD_LOCATION):
     os.makedirs(Config.DOWNLOAD_LOCATION)
@@ -28,19 +27,15 @@ if not Config.API_HASH:
     quit(1)
 
 
-bot = Client(
+bot = TelegramClient(
     "All-Url-Uploader",
     api_id=Config.API_ID,
     api_hash=Config.API_HASH,
-    bot_token=Config.BOT_TOKEN,
-    workers=50,
-    plugins=dict(root="plugins"),
-)
+).start(bot_token=Config.BOT_TOKEN)
 
 bot.start()
 logger.info("Bot has started.")
-logger.info("**Bot Started**\n\n**Pyrogram Version:** %s \n**Layer:** %s", __version__, layer)
+logger.info("**Bot Started**\n\n**Telethon Version:** %s", __version__)
 logger.info("Developed by github.com/kalanakt Sponsored by www.netronk.com")
-idle()
-bot.stop()
+bot.run_until_disconnected()
 logger.info("Bot Stopped ;)")

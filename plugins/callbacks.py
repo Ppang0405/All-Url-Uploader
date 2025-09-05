@@ -1,7 +1,8 @@
-"""Module for handling Pyrogram callback queries"""
+"""Module for handling Telethon callback queries"""
 
 import logging
-from pyrogram import Client
+from telethon import events
+from bot import bot
 from plugins.dl_button import ddl_call_back
 from plugins.button import youtube_dl_call_back
 from plugins.script import Translation
@@ -13,31 +14,28 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-@Client.on_callback_query()
-async def button(bot, update):
-    if update.data == "home":
-        await update.message.edit(
-            text=Translation.START_TEXT.format(update.from_user.mention),
-            reply_markup=Translation.START_BUTTONS,
-            # disable_web_page_preview=True
+@bot.on(events.CallbackQuery())
+async def button(event):
+    if event.data == b"home":
+        await event.edit(
+            text=Translation.START_TEXT.format(event.sender.first_name),
+            buttons=Translation.START_BUTTONS,
         )
-    elif update.data == "help":
-        await update.message.edit(
+    elif event.data == b"help":
+        await event.edit(
             text=Translation.HELP_TEXT,
-            reply_markup=Translation.HELP_BUTTONS,
-            # disable_web_page_preview=True
+            buttons=Translation.HELP_BUTTONS,
         )
-    elif update.data == "about":
-        await update.message.edit(
+    elif event.data == b"about":
+        await event.edit(
             text=Translation.ABOUT_TEXT,
-            reply_markup=Translation.ABOUT_BUTTONS,
-            # disable_web_page_preview=True
+            buttons=Translation.ABOUT_BUTTONS,
         )
-    elif "close" in update.data:
-        await update.message.delete(True)
-    elif "|" in update.data:
-        await youtube_dl_call_back(bot, update)
-    elif "=" in update.data:
-        await ddl_call_back(bot, update)
+    elif b"close" in event.data:
+        await event.delete()
+    elif b"|" in event.data:
+        await youtube_dl_call_back(bot, event)
+    elif b"=" in event.data:
+        await ddl_call_back(bot, event)
     else:
-        await update.message.delete()
+        await event.delete()

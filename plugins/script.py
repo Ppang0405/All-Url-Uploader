@@ -1,4 +1,4 @@
-from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton
+from telethon.tl.custom import Button
 
 
 class Translation:
@@ -28,7 +28,7 @@ I am Powerful Url Uploader Bot
 
 <b>📑 Language :</b> <a href="https://www.python.org/">Python 3.10.5</a>
 
-<b>🇵🇲 Framework :</b> <a href="https://docs.pyrogram.org/">Pyrogram 2.0.30</a>
+<b>🇵🇲 Framework :</b> <a href="https://docs.telethon.dev/">Telethon</a>
 
 <b>👲 Developer :</b> <a href="https://t.me/kinu6">@kinu6</a>
 
@@ -63,36 +63,21 @@ I am Powerful Url Uploader Bot
  👲 Status : <b>{}</b>
 """
 
-    START_BUTTONS = InlineKeyboardMarkup(
-        [
-            [
-                InlineKeyboardButton("❓ Help", callback_data="help"),
-                InlineKeyboardButton("🦊 About", callback_data="about"),
-            ],
-            [InlineKeyboardButton("📛 Close", callback_data="close")],
-        ]
-    )
-    HELP_BUTTONS = InlineKeyboardMarkup(
-        [
-            [
-                InlineKeyboardButton("🏠 Home", callback_data="home"),
-                InlineKeyboardButton("🦊 About", callback_data="about"),
-            ],
-            [InlineKeyboardButton("📛 Close", callback_data="close")],
-        ]
-    )
-    ABOUT_BUTTONS = InlineKeyboardMarkup(
-        [
-            [
-                InlineKeyboardButton("🏠 Home", callback_data="home"),
-                InlineKeyboardButton("❓ Help", callback_data="help"),
-            ],
-            [InlineKeyboardButton("📛 Close", callback_data="close")],
-        ]
-    )
-    BUTTONS = InlineKeyboardMarkup(
-        [[InlineKeyboardButton("📛 Close", callback_data="close")]]
-    )
+    START_BUTTONS = [
+        [Button.inline("❓ Help", b"help"), Button.inline("🦊 About", b"about")],
+        [Button.inline("📛 Close", b"close")]
+    ]
+    HELP_BUTTONS = [
+        [Button.inline("🏠 Home", b"home"), Button.inline("🦊 About", b"about")],
+        [Button.inline("📛 Close", b"close")]
+    ]
+    ABOUT_BUTTONS = [
+        [Button.inline("🏠 Home", b"home"), Button.inline("❓ Help", b"help")],
+        [Button.inline("📛 Close", b"close")]
+    ]
+    BUTTONS = [
+        [Button.inline("📛 Close", b"close")]
+    ]
     FORMAT_SELECTION = "Now Select the desired formats"
     SET_CUSTOM_USERNAME_PASSWORD = """"""
     DOWNLOAD_START = "Trying to Download ⌛\n\n <i>{} </i>"

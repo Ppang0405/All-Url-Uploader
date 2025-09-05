@@ -1,9 +1,9 @@
 aiohttp
 hachoir
 Pillow
-pyrogram
+telethon
 requests
-tgcrypto
+cryptg
 python-dotenv
 loggers
 yt-dlp
