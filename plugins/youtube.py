@@ -1,7 +1,7 @@
 import os
 import asyncio
 
-from youtube_dl import YoutubeDL
+from yt_dlp import YoutubeDL
 from telethon import events
 from bot import bot
 from config import Config

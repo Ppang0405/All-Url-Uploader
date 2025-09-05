@@ -3,9 +3,8 @@ import json
 import asyncio
 import logging
 
-from pyrogram.types import Thumbnail
-from pyrogram import Client, filters
-from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton
+from telethon import events
+from bot import bot
 
 from config import Config
 from plugins.script import Translation
@@ -16,19 +15,19 @@ logging.basicConfig(
     level=logging.DEBUG, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
-logging.getLogger("pyrogram").setLevel(logging.WARNING)
+logging.getLogger("telethon").setLevel(logging.WARNING)
 
 
-@Client.on_message(filters.private & filters.regex(pattern=".*http.*"))
-async def echo(bot, update):
-    logger.info(update.from_user)
-    url = update.text
+@bot.on(events.NewMessage(pattern=r".*http.*", func=lambda e: e.is_private))
+async def echo(event):
+    logger.info(event.sender)
+    url = event.text
     youtube_dl_username = None
     youtube_dl_password = None
     file_name = None
 
     if "youtu.be" in url:
-        return await update.reply_text(
+        return await event.respond(
             "**Choose Download type**",
             reply_markup=InlineKeyboardMarkup(
                 [
